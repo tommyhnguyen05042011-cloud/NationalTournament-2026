@@ -67,7 +67,7 @@ void skill() {
   manual = false;
   toggleRed = true;
   setPose(-60.9, 0, 270);
-  liftTarget = -5000;
+  liftTarget = -7000;
   claw.move(127);
   delay(650);
   liftTarget = 26000;

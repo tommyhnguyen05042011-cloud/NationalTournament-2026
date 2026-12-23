@@ -22,7 +22,7 @@ void macro_lift() {
         if (driveLift) {
             if (!manual) {
                 if (level == 0) {
-                    liftTarget = -4000;
+                    liftTarget = -7000;
                 } else if (level == 1) {
                     liftTarget = 37000;
                 } else if (level == 2) {
