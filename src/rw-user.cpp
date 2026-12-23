@@ -69,8 +69,8 @@ void macro_toggle() {
         else if (manual && controller_1.get_digital(E_CONTROLLER_DIGITAL_Y)) {
             toggle.move(127);
         }
-        else if (!manual && (liftError * liftkP) > 0) {
-            toggle.move(127);
+        else if (!manual && liftError > 1500) {
+            toggle.move(liftError * 0.001);
         } else {
             toggle.move(0);
         }
@@ -82,8 +82,8 @@ void lift_auto() {
     while (true) {
         if (!driveLift) {
             liftError = liftTarget - lift_rotation.get_position();
-            if ((liftError * liftkP) < -75) {
-                lift.move(-75);
+            if ((liftError * liftkP) < -90) {
+                lift.move(-90);
             } else {
                 lift.move(liftError * liftkP);
             }
@@ -159,10 +159,10 @@ void runPreAutonomous() {
   startMcl();
 
   // Autonomous routines for the selector, in the order they appear on the Brain screen
-//   addAuton("Red Left", red_left);
-//   addAuton("Red Right", red_right);
-//   addAuton("Blue Left", blue_left);
-//   addAuton("Blue Right", blue_right);
+  addAuton("Red Left", red_left);
+  addAuton("Red Right", red_right);
+  addAuton("Blue Left", blue_left);
+  addAuton("Blue Right", blue_right);
   addAuton("Skill", skill);
   startAutonSelector();
 }
