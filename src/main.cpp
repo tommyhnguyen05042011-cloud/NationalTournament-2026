@@ -1,8 +1,5 @@
 #include "main.h"
 #include "rw-config.h"
-#include "rw/motor-control.h"
-#include "rw/path-following.h"
-#include "rw/path.h"
 
 using namespace pros;
 
