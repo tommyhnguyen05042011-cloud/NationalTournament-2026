@@ -1,0 +1,163 @@
+#include "rw-config.h"
+#include "rw/motor-control.h"
+#include "rw/path-following.h"
+using namespace pros;
+
+// IMPORTANT: Remember to add respective function declarations to include/rw-config.h
+// Then add each routine to the auton selector with addAuton() in runPreAutonomous() (src/rw-user.cpp)
+// Format: returnType functionName() { code }
+
+void exampleAuton() {
+  // Use this for tuning linear and turn pid
+  driveTo(60, 3000);
+  turnToAngle(90, 2000);
+  turnToAngle(135, 2000);
+  turnToAngle(150, 2000);
+  turnToAngle(160, 2000);
+  turnToAngle(165, 2000);
+  turnToAngle(0, 2000);
+  driveTo(-60, 3000);
+}
+
+void exampleAuton2() {
+  moveToPoint(24, 24, 1, 2000, false);
+  moveToPoint(48, 48, 1, 2000, true);
+  moveToPoint(24, 24, -1, 2000, true);
+  moveToPoint(0, 0, 1, 2000, true);
+  correct_angle = 0;
+  driveTo(24, 2000, false, 8);
+  turnToAngle(90, 800, false);
+  turnToAngle(180, 800, true);
+}
+
+/*
+ * pathExample
+ * Drives a smooth S-curve with pure pursuit, then backs along it with RAMSETE.
+ * Paths use field coordinates, so the auton starts with setPose().
+ */
+void pathExample() {
+  setPose(-36, -60, 0);
+  Path out = pathFromPoints({{-36, -60}, {-36, -32}, {-12, -22}, {12, -30}, {34, -24}});
+  followPath(out, 5000);
+  Path back = pathFromPoints({{34, -24}, {12, -30}, {-12, -22}, {-36, -32}, {-36, -52}});
+  followPathRamsete(back, 5000, true);
+}
+
+/*
+ * profiledExample
+ * Straight drives and turns with motion profiles: they speed up and slow down smoothly.
+ */
+void profiledExample() {
+  driveProfiled(36, 3000);
+  turnProfiled(90, 2000);
+  driveProfiled(24, 3000);
+  turnProfiled(0, 2000);
+  driveProfiled(-36, 3000);
+}
+
+void red_left() {}
+
+void red_right() {}
+
+void blue_left() {}
+
+void blue_right() {}
+
+void skill() {
+  manual = false;
+  autonLift = true;
+  driveLift = false;
+  toggleRed = true;
+  setPose(-60.9, 0, 270);
+  liftTarget = -5000;
+  claw.move(127);
+  delay(650);
+  liftTarget = 26000;
+
+  // preload -> goal #1
+  boomerang(-47, -23.5, -1, 0, 0.35, 1000, true, 6.5);
+  waitForMotion();
+  liftTarget = 0;
+  delay(300);
+  claw.move(-127);
+  delay(200);
+
+  // stack #1 -> goal #1
+  moveToPoint(-47, -5, 1, 1200, true, 7);
+  turnToPoint(-23.5, -23.5, -1, 500);
+  claw.move(127);
+  boomerang(-23.5, -23.5, -1, 315, 0.25, 1200, true, 4.5);
+  waitForMotion();
+  delay(400);
+  liftTarget = 38000;
+	delay(200);
+  turnToAngle(90, 900, true, 8);
+  boomerang(-47, -23.5, -1, 90, 0.1,  1200, true, 5);
+  waitForMotion();
+  liftTarget = 19000;
+	delay(300);
+  claw.move(-127);
+  delay(200);
+
+  // stack #2 -> goal #1
+  moveToPoint(-30, -23.5, 1, 1000, true, 9);
+  turnToPoint(-47, -47, -1, 500);
+  liftTarget = 0;
+  claw.move(127);
+  boomerang(-47, -47, -1, 45, 0.35, 1200, true, 5);
+  waitForMotion();
+  delay(400);
+  liftTarget = 60000;
+  delay(200);
+  turnToPoint(-47, -23.5, -1, 800);
+  boomerang(-47, -23.5, -1, 180, 0.25, 1200, true, 5);
+  waitForMotion();
+  liftTarget = 45000;
+  delay(250);
+  claw.move(-127);
+  delay(200);
+
+  // matchload pin -> goal #2
+  runAsync([]{
+    moveToPoint(-47, -57, 1, 900, true, 9);
+  });
+  delay(200);
+  claw.move(127);
+  liftTarget = 0;
+  waitForMotion();
+  turnToAngle(90, 500, true, 9);
+  moveToPoint(-60.9, -57.5, -1, 800, true, 5);
+  waitForMotion();
+  delay(400);
+  moveToPoint(-35, -57.5, 1, 1500, true, 7);
+  delay(250);
+  liftTarget = 26000;
+  turnToAngle(227, 800, true, 6);
+  moveToPoint(-23.5, -47, -1, 800, true, 7);
+  waitForMotion();
+  liftTarget = 0;
+  delay(300);
+  claw.move(-127);
+  delay(200);
+
+  // matchload stack -> goal #2
+  moveToPoint(-35, -57.7, 1, 800, true, 9);
+  turnToPoint(-60.9, -57.5, -1, 800);
+  claw.move(127);
+  moveToPoint(-60.9, -57, -1, 1000, true, 7.5);
+  waitForMotion();
+  delay(400);
+  moveToPoint(-35, -57.5, 1, 1500, true, 7);
+  delay(250);
+  liftTarget = 38000;
+  turnToAngle(227, 800, true, 6);
+  moveToPoint(-23.5, -47, -1, 800, true, 7);
+  waitForMotion();
+  liftTarget = 0;
+  delay(300);
+  claw.move(-127);
+  delay(200);
+
+  autonLift = false;
+  driveLift = true;
+}
