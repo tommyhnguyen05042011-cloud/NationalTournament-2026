@@ -65,8 +65,6 @@ void blue_right() {}
 
 void skill() {
   manual = false;
-  autonLift = true;
-  driveLift = false;
   toggleRed = true;
   setPose(-60.9, 0, 270);
   liftTarget = -5000;
@@ -157,7 +155,4 @@ void skill() {
   delay(300);
   claw.move(-127);
   delay(200);
-
-  autonLift = false;
-  driveLift = true;
 }

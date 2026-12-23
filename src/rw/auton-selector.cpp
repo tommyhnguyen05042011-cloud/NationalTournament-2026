@@ -171,7 +171,6 @@ void startAutonSelector() {
  */
 void runSelectedAuton() {
   selector_running = false;
-  hw::screenClear(black);
   if (auton_count > 0) {
     auton_routines[selected_auton]();
   }

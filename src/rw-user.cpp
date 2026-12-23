@@ -15,7 +15,6 @@ int liftError;
 float liftkP = 0.007;
 bool toggleRed = true;
 int toggleHue;
-bool autonLift;
 bool driveLift;
 
 void macro_lift() {
@@ -81,7 +80,7 @@ void macro_toggle() {
 
 void lift_auto() {
     while (true) {
-        if (autonLift) {
+        if (!driveLift) {
             liftError = liftTarget - lift_rotation.get_position();
             if ((liftError * liftkP) < -75) {
                 lift.move(-75);
@@ -93,30 +92,25 @@ void lift_auto() {
     }
 }
 
-// Modify autonomous, driver, or pre-auton code below. src/main.cpp calls these.
-
 void runAutonomous() {
-    // Runs the routine picked on the Brain screen (or with the controller arrows while disabled).
-    // Add routines to the list in runPreAutonomous() below.
     inertial_sensor.tare();
     vertical_tracker.reset();
     horizontal_tracker.reset();
     lift_rotation.reset_position();
+    driveLift = false;
     runSelectedAuton();
 }
 
-// Controller sticks read -127 to 127; RW's driver functions take -100 to 100
 double stick(controller_analog_e_t axis) {
     return controller_1.get_analog(axis) * 100.0 / 127.0;
 }
 
 void runDriver() {
-    driveLift = false;
+    driveLift = true;
     stopChassis(MotorBrake::coast);
     heading_correction = false;
     while (true) {
         driverArcade(stick(E_CONTROLLER_ANALOG_LEFT_Y), stick(E_CONTROLLER_ANALOG_RIGHT_X));
-        // Tune feel with driver_curve and driver_deadband in src/rw-config.cpp
 
         // claw control
         if (controller_1.get_digital(E_CONTROLLER_DIGITAL_R1)) {
@@ -151,9 +145,6 @@ void runDriver() {
                     level--;
                 }
             }
-        }
-        if (controller_1.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)) {
-            runAutonomous();
         }
         delay(10);
     }

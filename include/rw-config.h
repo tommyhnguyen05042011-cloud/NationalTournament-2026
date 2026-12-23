@@ -20,7 +20,6 @@ extern int liftError;
 extern float liftkP;
 extern bool toggleRed;
 extern int toggleHue;
-extern bool autonLift;
 extern bool driveLift;
 
 // additional macro
