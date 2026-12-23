@@ -168,10 +168,10 @@ void runPreAutonomous() {
   startMcl();
 
   // Autonomous routines for the selector, in the order they appear on the Brain screen
-  addAuton("Red Left", red_left);
-  addAuton("Red Right", red_right);
-  addAuton("Blue Left", blue_left);
-  addAuton("Blue Right", blue_right);
+//   addAuton("Red Left", red_left);
+//   addAuton("Red Right", red_right);
+//   addAuton("Blue Left", blue_left);
+//   addAuton("Blue Right", blue_right);
   addAuton("Skill", skill);
   startAutonSelector();
 }
