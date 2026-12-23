@@ -73,43 +73,65 @@ void skill() {
   liftTarget = 26000;
 
   // preload -> goal #1
-  boomerang(-47, -23.5, -1, 0, 0.35, 1000, true, 6.5);
+  moveToPoint(-47, -23.5, -1, 2000, true, 6.5);
   waitForMotion();
+  resetPositionFront();
+  resetPositionLeft();
   liftTarget = 0;
   delay(300);
   claw.move(-127);
   delay(200);
 
   // stack #1 -> goal #1
-  moveToPoint(-47, -5, 1, 1200, true, 7);
-  turnToPoint(-23.5, -23.5, -1, 500);
-  claw.move(127);
-  boomerang(-23.5, -23.5, -1, 315, 0.25, 1200, true, 4.5);
+  moveToPoint(-47, -5, 1, 2000, true, 7);
   waitForMotion();
+  resetPositionLeft();
+  turnToPoint(-23.5, -23.5, -1, 800);
+  claw.move(127);
+  waitForMotion();
+  resetPositionFront();
+  resetPositionLeft();
+  boomerang(-23.5, -23.5, -1, 315, 0.1, 2000, true, 4.5);
+  waitForMotion();
+  resetPositionLeft();
   delay(400);
   liftTarget = 38000;
 	delay(200);
-  turnToAngle(90, 900, true, 8);
-  boomerang(-47, -23.5, -1, 90, 0.1,  1200, true, 5);
+  turnToAngle(90, 900, true, 9);
   waitForMotion();
+  resetPositionRight();
+  boomerang(-47, -23.5, -1, 90, 0.1,  2000, true, 6);
+  waitForMotion();
+  resetPositionRight();
   liftTarget = 19000;
 	delay(300);
   claw.move(-127);
   delay(200);
 
   // stack #2 -> goal #1
-  moveToPoint(-30, -23.5, 1, 1000, true, 9);
+  moveToPoint(-30, -23.5, 1, 2000, true, 9);
+  waitForMotion();
+  resetPositionRight();
   turnToPoint(-47, -47, -1, 500);
   liftTarget = 0;
   claw.move(127);
-  boomerang(-47, -47, -1, 45, 0.35, 1200, true, 5);
   waitForMotion();
+  resetPositionRight();
+  boomerang(-47, -47, -1, 45, 0.1, 2000, true, 5);
+  waitForMotion();
+  resetPositionLeft();
+  resetPositionRight();
   delay(400);
   liftTarget = 60000;
   delay(200);
   turnToPoint(-47, -23.5, -1, 800);
-  boomerang(-47, -23.5, -1, 180, 0.25, 1200, true, 5);
   waitForMotion();
+  resetPositionFront();
+  resetPositionRight();
+  boomerang(-47, -23.5, -1, 180, 0.1, 2000, true, 5);
+  waitForMotion();
+  resetPositionFront();
+  resetPositionRight();
   liftTarget = 45000;
   delay(250);
   claw.move(-127);
