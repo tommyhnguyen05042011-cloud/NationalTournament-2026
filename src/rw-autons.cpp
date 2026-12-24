@@ -73,7 +73,7 @@ void skill() {
   liftTarget = 30000;
 
   // preload -> goal #1
-  boomerang(-47.5, -21.5, -1, 0, 0.4, 1800, true, 5.6);
+  boomerang(-47.5, -21.4, -1, 0, 0.4, 1800, true, 5.6);
   waitForMotion();
   resetPositionFront();
   resetPositionLeft();
@@ -91,17 +91,16 @@ void skill() {
   waitForMotion();
   resetPositionFront();
   resetPositionLeft();
-  moveToPoint(-35.1, -17.5, -1, 250, false, 8);
+  moveToPoint(-35.1, -17.5, -1, 200, false, 8);
   moveToPoint(-24.5, -25, -1, 1200, true, 3);
   waitForMotion();
   cancelMotion();
-  delay(400);
   liftTarget = 45000;
-	delay(200);
+	delay(400);
   turnToAngle(90, 1000, true, 4);
   waitForMotion();
   resetPositionRight();
-  boomerang(-44, -25, -1, 90, 0.3, 2000, true, 5);
+  boomerang(-45, -25, -1, 90, 0.3, 2000, true, 5);
   waitForMotion();
   resetPositionRight();
   liftTarget = 19000;
@@ -124,9 +123,8 @@ void skill() {
   cancelMotion();
   resetPositionLeft();
   resetPositionRight();
-  delay(400);
   liftTarget = 60000;
-  delay(200);
+  delay(400);
   turnToAngle(180, 1000, true, 4);
   waitForMotion();
   resetPositionFront();
