@@ -92,16 +92,16 @@ void skill() {
   resetPositionFront();
   resetPositionLeft();
   moveToPoint(-35.1, -17.5, -1, 250, false, 8);
-  moveToPoint(-23.5, -25.8, -1, 2000, true, 3);
+  moveToPoint(-23.5, -25.8, -1, 1200, true, 3);
   waitForMotion();
   cancelMotion();
   delay(400);
   liftTarget = 45000;
 	delay(200);
-  turnToAngle(90, 900, true, 7);
+  turnToAngle(90, 1000, true, 5);
   waitForMotion();
   resetPositionRight();
-  boomerang(-44, -25, -1, 90, 0.3, 2000, true, 6);
+  boomerang(-44, -25, -1, 90, 0.3, 2000, true, 5);
   waitForMotion();
   resetPositionRight();
   liftTarget = 19000;
@@ -110,7 +110,7 @@ void skill() {
   delay(400);
 
   // stack #2 -> goal #1
-  moveToPoint(-30, -23.5, 1, 2000, true, 9);
+  moveToPoint(-30, -23.5, 1, 800, true, 9);
   waitForMotion();
   resetPositionRight();
   turnToPoint(-47, -47, -1, 500);
@@ -119,7 +119,7 @@ void skill() {
   waitForMotion();
   resetPositionRight();
   moveToPoint(-40, -36.8, -1, 300, false, 7);
-  moveToPoint(-47, -46, -1, 2000, true, 3);
+  moveToPoint(-47, -46, -1, 1200, true, 3);
   waitForMotion();
   cancelMotion();
   resetPositionLeft();
