@@ -73,12 +73,12 @@ void skill() {
   liftTarget = 30000;
 
   // preload -> goal #1
-  boomerang(-47, -21, -1, 0, 0.4, 1800, true, 5.6);
+  boomerang(-47, -21.3, -1, 0, 0.4, 1800, true, 5.6);
   waitForMotion();
   resetPositionFront();
   resetPositionLeft();
   liftTarget = -1000;
-  delay(300);
+  delay(500);
   claw.move(-127);
   delay(400);
 
@@ -86,12 +86,12 @@ void skill() {
   moveToPoint(-47, -8, 1, 1000, true, 9);
   waitForMotion();
   resetPositionLeft();
-  turnToPoint(-23.5, -25.3, -1, 600);
+  turnToPoint(-23.5, -25.5, -1, 600);
   claw.move(127);
   waitForMotion();
   resetPositionFront();
   resetPositionLeft();
-  moveToPoint(-23.5, -25.3, -1, 2000, true, 4);
+  moveToPoint(-23.5, -25.5, -1, 2000, true, 4);
   waitForMotion();
   resetPositionLeft();
   delay(400);
@@ -100,7 +100,7 @@ void skill() {
   turnToAngle(90, 900, true, 9);
   waitForMotion();
   resetPositionRight();
-  boomerang(-44, -25.5, -1, 90, 0.3, 2000, true, 6);
+  boomerang(-44, -25, -1, 90, 0.3, 2000, true, 6);
   waitForMotion();
   resetPositionRight();
   liftTarget = 19000;
@@ -117,18 +117,19 @@ void skill() {
   claw.move(127);
   waitForMotion();
   resetPositionRight();
-  moveToPoint(-47, -47, -1, 2000, true, 5);
+  moveToPoint(-38, -38, -1, 500, false, 8);
+  moveToPoint(-47, -47, -1, 2000, true, 3.5);
   waitForMotion();
   resetPositionLeft();
   resetPositionRight();
   delay(400);
   liftTarget = 60000;
   delay(200);
-  turnToPoint(-48, -28, -1, 800);
+  turnToPoint(-48.7, -28, -1, 800);
   waitForMotion();
   resetPositionFront();
   resetPositionRight();
-  boomerang(-48, -28, -1, 180, 0.2, 2000, true, 5);
+  boomerang(-48.7, -28, -1, 180, 0.35, 2000, true, 5);
   waitForMotion();
   resetPositionFront();
   resetPositionRight();
