@@ -93,11 +93,8 @@ void lift_auto() {
 }
 
 void runAutonomous() {
-    inertial_sensor.tare();
-    vertical_tracker.reset();
-    horizontal_tracker.reset();
-    lift_rotation.reset_position();
     driveLift = false;
+    manual = false;
     runSelectedAuton();
 }
 
@@ -146,6 +143,10 @@ void runDriver() {
                 }
             }
         }
+
+        if (controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_LEFT)) {
+            runAutonomous();
+        }
         delay(10);
     }
 }
@@ -159,10 +160,10 @@ void runPreAutonomous() {
   startMcl();
 
   // Autonomous routines for the selector, in the order they appear on the Brain screen
-  addAuton("Red Left", red_left);
-  addAuton("Red Right", red_right);
-  addAuton("Blue Left", blue_left);
-  addAuton("Blue Right", blue_right);
+//   addAuton("Red Left", red_left);
+//   addAuton("Red Right", red_right);
+//   addAuton("Blue Left", blue_left);
+//   addAuton("Blue Right", blue_right);
   addAuton("Skill", skill);
   startAutonSelector();
 }
