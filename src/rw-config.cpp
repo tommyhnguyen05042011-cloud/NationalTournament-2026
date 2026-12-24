@@ -82,7 +82,7 @@ double front_sensor_offsetX = 4.53;
 double front_sensor_offsetY = 7.09;
 
 double left_sensor_offsetX = -6.14;
-double left_sensor_offsetY = 6.18;
+double left_sensor_offsetY = 5.71;
 
 double right_sensor_offsetX = 6.12;
 double right_sensor_offsetY = 5.71;
