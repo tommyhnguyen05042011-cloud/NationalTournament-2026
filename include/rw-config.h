@@ -26,6 +26,7 @@ extern bool driveLift;
 void macro_lift();
 void macro_toggle();
 void lift_auto();
+void distanceReset();
 
 // e.g auton paths
 void exampleAuton();

@@ -2,6 +2,7 @@
 #include "rw-config.h"
 #include "rw/devices.h"
 #include "pros\rtos.hpp"
+#include "rw/motor-control.h"
 
 using namespace pros;
 
@@ -89,6 +90,15 @@ void lift_auto() {
             }
         }
         delay(20);
+    }
+}
+
+void distanceReset() {
+    while (true) {
+        resetPositionRight();
+        resetPositionFront();
+        resetPositionLeft();
+        delay(500);
     }
 }
 
