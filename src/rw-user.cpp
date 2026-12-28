@@ -54,13 +54,13 @@ void macro_toggle() {
         else if (optical.get_proximity() > 240) {
             toggleHue = optical.get_hue();
             if (toggleRed == true) {
-                if (toggleHue > 20) {
+                if (toggleHue > 13) {
                     toggle.move(-100);
                 } else {
                     toggle.move(0);
                 }
             } else if (toggleRed == false) {
-                if (toggleHue < 70) {
+                if (toggleHue < 200) {
                     toggle.move(-100);
                 } else {
                     toggle.move(0);
