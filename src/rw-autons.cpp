@@ -101,7 +101,7 @@ void skill() {
   turnToAngle(90, 600, true, 6);
   waitForMotion();
   resetPositionRight();
-  boomerang(-45, -25.5, -1, 90, 0.3, 1500, true, 6);
+  boomerang(-45, -24.5, -1, 90, 0.3, 1500, true, 6);
   waitForMotion();
   resetPositionRight();
   liftTarget = -7000;
