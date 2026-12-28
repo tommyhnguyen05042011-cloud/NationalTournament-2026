@@ -98,7 +98,7 @@ void distanceReset() {
         resetPositionRight();
         resetPositionFront();
         resetPositionLeft();
-        delay(500);
+        delay(250);
     }
 }
 
