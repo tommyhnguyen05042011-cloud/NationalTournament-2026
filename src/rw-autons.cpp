@@ -184,10 +184,9 @@ void skill() {
   waitForMotion();
   resetPositionRight();
   delay(400);
-  moveToPoint(-47, -56.6, 1, 600, false, 7);
+  moveToPoint(-38, -47, 1, 800, true, 8);
   delay(250);
   liftTarget = 47000;
-  moveToPoint(-38, -47, 1, 800, true, 8);
   waitForMotion();
   resetPositionRight();
   turnToAngle(270, 800, true, 7.5);
