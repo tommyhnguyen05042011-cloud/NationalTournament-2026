@@ -93,15 +93,6 @@ void lift_auto() {
     }
 }
 
-void distanceReset() {
-    while (true) {
-        resetPositionRight();
-        resetPositionFront();
-        resetPositionLeft();
-        delay(250);
-    }
-}
-
 void runAutonomous() {
     driveLift = false;
     manual = false;
