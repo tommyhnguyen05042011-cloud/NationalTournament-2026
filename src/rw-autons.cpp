@@ -175,7 +175,7 @@ void skill() {
   claw.move(127);
   liftTarget = -7000;
   waitForMotion();
-  resetPositionRight();
+  resetPositionLeft();
   resetPositionFront();
   turnToAngle(90, 500, true);
   waitForMotion();
@@ -192,6 +192,7 @@ void skill() {
   turnToAngle(270, 800, true, 6);
   boomerang(-27, -47, -1, 270, 0.1, 600, true, 6);
   waitForMotion();
+  setPose(-31.1, -47, 270);
   resetPositionLeft();
   resetPositionFront();
   liftTarget = -7000;
@@ -205,7 +206,7 @@ void skill() {
   claw.move(127);
   liftTarget = -7000;
   waitForMotion();
-  resetPositionRight();
+  resetPositionLeft();
   resetPositionFront();
   turnToAngle(90, 500, true);
   waitForMotion();
@@ -222,6 +223,7 @@ void skill() {
   turnToAngle(270, 800, true, 6);
   boomerang(-27, -47, -1, 270, 0.1, 600, true, 6);
   waitForMotion();
+  setPose(-31.1, -47, 270);
   resetPositionLeft();
   resetPositionFront();
   liftTarget = 37000;
@@ -236,7 +238,7 @@ void skill() {
   claw.move(127);
   liftTarget = -7000;
   waitForMotion();
-  resetPositionRight();
+  resetPositionLeft();
   resetPositionFront();
   turnToAngle(90, 500, true);
   waitForMotion();
@@ -253,6 +255,7 @@ void skill() {
   turnToAngle(270, 800, true, 6);
   boomerang(-27, -47, -1, 270, 0.1, 600, true, 6);
   waitForMotion();
+  setPose(-31.1, -47, 270);
   resetPositionLeft();
   resetPositionFront();
   liftTarget = 85000;
@@ -267,7 +270,7 @@ void skill() {
   claw.move(127);
   liftTarget = -7000;
   waitForMotion();
-  resetPositionRight();
+  resetPositionLeft();
   resetPositionFront();
   turnToAngle(90, 500, true);
   waitForMotion();
@@ -284,6 +287,7 @@ void skill() {
   turnToAngle(270, 800, true, 6);
   boomerang(-27, -47, -1, 270, 0.1, 600, true, 6);
   waitForMotion();
+  setPose(-31.1, -47, 270);
   resetPositionLeft();
   resetPositionFront();
   liftTarget = 113000;
