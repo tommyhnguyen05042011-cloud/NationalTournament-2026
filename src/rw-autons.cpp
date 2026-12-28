@@ -118,8 +118,8 @@ void skill() {
   claw.move(127);
   waitForMotion();
   resetPositionRight();
-  moveToPoint(-40, -36.2, -1, 350, false, 7);
-  moveToPoint(-48, -46.5, -1, 750, true, 3);
+  moveToPoint(-40, -36, -1, 350, false, 7);
+  moveToPoint(-48, -46, -1, 750, true, 3);
   waitForMotion();
   cancelMotion();
   resetPositionLeft();
