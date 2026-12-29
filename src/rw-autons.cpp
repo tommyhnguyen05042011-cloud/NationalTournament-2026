@@ -69,7 +69,7 @@ void skill() {
   setPose(-60.9, 0, 270);
   liftTarget = -7000;
   claw.move(127);
-  delay(650);
+  delay(600);
   liftTarget = 30000;
 
   // preload -> goal #1
@@ -86,22 +86,22 @@ void skill() {
   moveToPoint(-47.5, -9, 1, 400, true, 10);
   waitForMotion();
   resetPositionLeft();
-  turnToPoint(-23.5, -25.8, -1, 500);
+  turnToPoint(-24, -27.3, -1, 300);
   claw.move(127);
   waitForMotion();
   resetPositionFront();
   resetPositionLeft();
-  moveToPoint(-37, -16.2, -1, 350, true, 8);
-  moveToPoint(-25, -26.5, -1, 690, true, 3);
+  moveToPoint(-36.7, -17.4, -1, 350, true, 8);
+  moveToPoint(-24, -27.3, -1, 750, true, 3);
   waitForMotion();
   cancelMotion();
   delay(200);
   liftTarget = 47000;
 	delay(400);
-  turnToAngle(90, 600, true, 6);
+  turnToAngle(80, 500, true, 7);
   waitForMotion();
   resetPositionRight();
-  moveToPoint(-45, -24.5, -1, 1500, true, 6);
+  moveToPoint(-45, -26, -1, 800, true, 6);
   waitForMotion();
   resetPositionRight();
   liftTarget = -7000;
@@ -126,7 +126,7 @@ void skill() {
   resetPositionRight();
   liftTarget = 70000;
   delay(400);
-  turnToAngle(180, 800, true, 6);
+  turnToAngle(170, 600, true, 6);
   waitForMotion();
   resetPositionFront();
   resetPositionRight();
