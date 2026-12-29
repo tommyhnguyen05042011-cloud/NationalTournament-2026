@@ -51,17 +51,17 @@ void macro_toggle() {
         if (controller_1.get_digital(E_CONTROLLER_DIGITAL_L2)) {
             toggle.move(-127);
         }
-        else if (optical.get_proximity() > 240) {
+        else if (optical.get_proximity() > 250) {
             toggleHue = optical.get_hue();
             if (toggleRed == true) {
-                if (toggleHue > 13) {
-                    toggle.move(-100);
+                if (toggleHue > 40) {
+                    toggle.move(-80);
                 } else {
                     toggle.move(0);
                 }
             } else if (toggleRed == false) {
-                if (toggleHue < 200) {
-                    toggle.move(-100);
+                if (toggleHue < 190) {
+                    toggle.move(-80);
                 } else {
                     toggle.move(0);
                 }
