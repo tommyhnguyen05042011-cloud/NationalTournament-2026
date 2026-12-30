@@ -139,14 +139,14 @@ void skill() {
   resetPositionRight();
   delay(400);
   runAsync([] {
-    moveToPoint(-40.5, -47, 1, 800, true, 8);
+    moveToPoint(-40.5, -47.5, 1, 800, true, 8);
   });
   delay(250);
   liftTarget = 47000;
   waitForMotion();
   resetPositionRight();
   turnToAngle(270, 800, true, 6);
-  boomerang(-27, -47, -1, 268, 0.1, 600, true, 6);
+  boomerang(-27, -47, -1, 265, 0.1, 600, true, 6);
   waitForMotion();
   setPose(-31.1, -47, 270);
   resetPositionLeft();
@@ -172,14 +172,14 @@ void skill() {
   resetPositionRight();
   delay(400);
   runAsync([] {
-    moveToPoint(-40.5, -47, 1, 800, true, 8);
+    moveToPoint(-40.5, -47.5, 1, 800, true, 8);
   });
   delay(250);
   liftTarget = 70000;
   waitForMotion();
   resetPositionRight();
   turnToAngle(270, 800, true, 6);
-  boomerang(-27, -47, -1, 268, 0.1, 600, true, 6);
+  boomerang(-27, -47, -1, 265, 0.1, 600, true, 6);
   waitForMotion();
   setPose(-31.1, -47, 270);
   resetPositionLeft();
@@ -206,7 +206,7 @@ void skill() {
   resetPositionRight();
   delay(400);
   runAsync([] {
-    moveToPoint(-40.5, -47, 1, 800, true, 8);
+    moveToPoint(-40.5, -47.5, 1, 800, true, 8);
   });
   delay(250);
   liftTarget = 70000;
@@ -214,62 +214,66 @@ void skill() {
   resetPositionRight();
   turnToAngle(270, 800, true, 6);
   liftTarget = 95000;
-  boomerang(-27, -47, -1, 268, 0.1, 600, true, 6);
+  boomerang(-27, -47, -1, 265, 0.1, 600, true, 6);
   waitForMotion();
   setPose(-31.1, -47, 270);
   resetPositionLeft();
   resetPositionFront();
+  delay(300);
   liftTarget = 37000;
   delay(300);
   claw.move(-127);
   delay(200);
+
+  // matchload stack #4 -> goal #2
+  runAsync([] {
+    moveToPoint(-47, -59, 1, 1000, true, 9);
+  });
+  delay(400);
+  claw.move(127);
   liftTarget = -7000;
+  waitForMotion();
+  resetPositionLeft();
+  resetPositionFront();
+  turnToAngle(90, 800, true);
+  waitForMotion();
+  resetPositionRight();
+  moveToPoint(-59.5, -59, -1, 1500, true, 6);
+  waitForMotion();
+  resetPositionRight();
+  delay(400);
+  runAsync([] {
+    moveToPoint(-40.5, -47.5, 1, 800, true, 8);
+  });
+  delay(250);
+  liftTarget = 70000;
+  waitForMotion();
+  resetPositionRight();
+  turnToAngle(270, 800, true, 6);
+  liftTarget = 114000;
+  delay(500);
+  boomerang(-27, -47, -1, 265, 0.1, 600, true, 6);
+  waitForMotion();
+  setPose(-31.1, -47, 270);
+  resetPositionLeft();
+  resetPositionFront();
+  delay(500);
+  liftTarget = 37000;
+  delay(300);
+  claw.move(-127);
+  delay(200);
 
-  // // matchload stack #4 -> goal #2
-  // moveToPoint(-47, -57, 1, 1000, true, 9);
-  // delay(200);
-  // claw.move(127);
-  // liftTarget = -7000;
-  // waitForMotion();
-  // resetPositionLeft();
-  // resetPositionFront();
-  // turnToAngle(90, 800, true);
-  // waitForMotion();
-  // resetPositionRight();
-  // moveToPoint(-60.8, -57, -1, 1300, true, 6);
-  // waitForMotion();
-  // resetPositionRight();
-  // delay(400);
-  // runAsync([] {
-  //   moveToPoint(-40.5, -47, 1, 800, true, 8);
-  // });
-  // delay(250);
-  // liftTarget = 70000;
-  // waitForMotion();
-  // resetPositionRight();
-  // turnToAngle(270, 800, true, 6);
-  // liftTarget = 114000;
-  // boomerang(-27, -47.7, -1, 270, 0.1, 600, true, 6);
-  // waitForMotion();
-  // delay(200);
-  // setPose(-31.1, -47, 270);
-  // resetPositionLeft();
-  // resetPositionFront();
-  // liftTarget = 70000;
-  // delay(300);
-  // claw.move(-127);
-  // delay(400);
-  // liftTarget = -7000;
-
-  // // matchload stack #5 -> goal #1
-  // moveToPoint(-47, -57, 1, 1000, true, 9);
-  // delay(200);
-  // claw.move(127);
-  // liftTarget = -7000;
-  // waitForMotion();
-  // resetPositionLeft();
-  // resetPositionFront();
-  // turnToAngle(90, 500, true);
-  // waitForMotion();
-  // resetPositionRight();
+  // matchload stack #5 -> goal #1
+  runAsync([] {
+    moveToPoint(-47, -59, 1, 1000, true, 9);
+  });
+  delay(400);
+  claw.move(127);
+  liftTarget = -7000;
+  waitForMotion();
+  resetPositionLeft();
+  resetPositionFront();
+  turnToAngle(90, 800, true);
+  waitForMotion();
+  resetPositionRight();
 }
