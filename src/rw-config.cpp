@@ -20,7 +20,7 @@ pros::MotorGroup right_chassis({5, 6, 7}, pros::MotorGearset::blue);
 pros::Imu inertial_sensor(11);
 
 // Tracking wheels (a negative port reverses one). Give them any free ports if you don't use tracking wheels
-pros::Rotation horizontal_tracker(19);
+pros::Rotation horizontal_tracker(-19);
 pros::Rotation vertical_tracker(1);
 
 // Distance reset sensors. Give them any free ports if you don't use distance resets
@@ -57,7 +57,7 @@ double turn_kp = 1, turn_ki = 0, turn_kd = 10;
 double heading_correction_kp = 0.6, heading_correction_ki = 0, heading_correction_kd = 4;
 
 // Enable or disable the use of tracking wheels
-bool using_horizontal_tracker = false;  // Set to true if a horizontal tracking wheel is installed and used for odometry
+bool using_horizontal_tracker = true;  // Set to true if a horizontal tracking wheel is installed and used for odometry
 bool using_vertical_tracker = true;   // Set to true if a vertical tracking wheel is installed and used for odometry
 
 // IGNORE THESE IF YOU ARE NOT USING TRACKING WHEELS
