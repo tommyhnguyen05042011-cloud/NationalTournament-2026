@@ -27,12 +27,6 @@ void macro_lift();
 void macro_toggle();
 void lift_auto();
 
-// e.g auton paths
-void exampleAuton();
-void exampleAuton2();
-void pathExample();
-void profiledExample();
-
 // my paths
 void red_left();
 void red_right();
