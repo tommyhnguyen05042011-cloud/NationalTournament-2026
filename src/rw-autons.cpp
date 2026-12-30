@@ -65,13 +65,13 @@ void skill() {
   moveToPoint(-30, -23.5, 1, 650, true, 11);
   waitForMotion();
   resetPositionRight();
-  turnToPoint(-47, -47.5, -1, 500);
+  turnToPoint(-48, -48.5, -1, 500);
   liftTarget = -7000;
   claw.move(127);
   waitForMotion();
   resetPositionRight();
   moveToPoint(-39, -36.2, -1, 350, false, 7);
-  moveToPoint(-47, -47.5, -1, 850, true, 3);
+  moveToPoint(-48, -48.5, -1, 850, true, 3);
   waitForMotion();
   cancelMotion();
   resetPositionLeft();
@@ -114,7 +114,7 @@ void skill() {
   waitForMotion();
   resetPositionRight();
   turnToAngle(232, 600, true, 6);
-  moveToPoint(-29.5, -52.5, -1, 600, true, 6);
+  moveToPoint(-29, -51.5, -1, 600, true, 6);
   waitForMotion();
   resetPositionLeft();
   resetPositionFront();
@@ -134,12 +134,12 @@ void skill() {
   turnToAngle(90, 800, true);
   waitForMotion();
   resetPositionRight();
-  moveToPoint(-59.8, -59, -1, 1500, true, 6);
+  moveToPoint(-59.5, -59, -1, 1500, true, 6);
   waitForMotion();
   resetPositionRight();
   delay(400);
   runAsync([] {
-    moveToPoint(-40.5, -47, 1, 800, true, 8);
+    moveToPoint(-40.5, -48, 1, 800, true, 8);
   });
   delay(250);
   liftTarget = 47000;
@@ -167,12 +167,12 @@ void skill() {
   turnToAngle(90, 800, true);
   waitForMotion();
   resetPositionRight();
-  moveToPoint(-59.8, -59, -1, 1500, true, 6);
+  moveToPoint(-59.5, -59, -1, 1500, true, 6);
   waitForMotion();
   resetPositionRight();
   delay(400);
   runAsync([] {
-    moveToPoint(-40.5, -47, 1, 800, true, 8);
+    moveToPoint(-40.5, -48, 1, 800, true, 8);
   });
   delay(250);
   liftTarget = 70000;
@@ -201,24 +201,25 @@ void skill() {
   turnToAngle(90, 800, true);
   waitForMotion();
   resetPositionRight();
-  moveToPoint(-59.8, -59, -1, 1500, true, 6);
+  moveToPoint(-59.5, -59, -1, 1500, true, 6);
   waitForMotion();
   resetPositionRight();
   delay(400);
   runAsync([] {
-    moveToPoint(-40.5, -47, 1, 800, true, 8);
+    moveToPoint(-40.5, -48, 1, 800, true, 8);
   });
   delay(250);
-  liftTarget = 95000;
+  liftTarget = 70000;
   waitForMotion();
   resetPositionRight();
   turnToAngle(270, 800, true, 6);
+  liftTarget = 95000;
   boomerang(-27, -47, -1, 270, 0.1, 600, true, 6);
   waitForMotion();
   setPose(-31.1, -47, 270);
   resetPositionLeft();
   resetPositionFront();
-  liftTarget = 70000;
+  liftTarget = 37000;
   delay(300);
   claw.move(-127);
   delay(200);
