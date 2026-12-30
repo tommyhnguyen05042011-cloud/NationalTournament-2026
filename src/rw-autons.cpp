@@ -139,14 +139,14 @@ void skill() {
   resetPositionRight();
   delay(400);
   runAsync([] {
-    moveToPoint(-40.5, -48, 1, 800, true, 8);
+    moveToPoint(-40.5, -47, 1, 800, true, 8);
   });
   delay(250);
   liftTarget = 47000;
   waitForMotion();
   resetPositionRight();
   turnToAngle(270, 800, true, 6);
-  boomerang(-27, -47, -1, 270, 0.1, 600, true, 6);
+  boomerang(-27, -47, -1, 268, 0.1, 600, true, 6);
   waitForMotion();
   setPose(-31.1, -47, 270);
   resetPositionLeft();
@@ -172,14 +172,14 @@ void skill() {
   resetPositionRight();
   delay(400);
   runAsync([] {
-    moveToPoint(-40.5, -48, 1, 800, true, 8);
+    moveToPoint(-40.5, -47, 1, 800, true, 8);
   });
   delay(250);
   liftTarget = 70000;
   waitForMotion();
   resetPositionRight();
   turnToAngle(270, 800, true, 6);
-  boomerang(-27, -47, -1, 270, 0.1, 600, true, 6);
+  boomerang(-27, -47, -1, 268, 0.1, 600, true, 6);
   waitForMotion();
   setPose(-31.1, -47, 270);
   resetPositionLeft();
@@ -206,7 +206,7 @@ void skill() {
   resetPositionRight();
   delay(400);
   runAsync([] {
-    moveToPoint(-40.5, -48, 1, 800, true, 8);
+    moveToPoint(-40.5, -47, 1, 800, true, 8);
   });
   delay(250);
   liftTarget = 70000;
@@ -214,7 +214,7 @@ void skill() {
   resetPositionRight();
   turnToAngle(270, 800, true, 6);
   liftTarget = 95000;
-  boomerang(-27, -47, -1, 270, 0.1, 600, true, 6);
+  boomerang(-27, -47, -1, 268, 0.1, 600, true, 6);
   waitForMotion();
   setPose(-31.1, -47, 270);
   resetPositionLeft();
