@@ -35,6 +35,7 @@ pros::Motor claw(-20);
 pros::Rotation lift_rotation(10);
 pros::Optical optical(17);
 pros::Motor toggle(-15);
+pros::adi::DigitalOut blocker('A');
 
 // ============================================================================
 // USER-CONFIGURABLE PARAMETERS (CHANGE BEFORE USING THIS TEMPLATE)
