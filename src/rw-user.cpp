@@ -17,6 +17,7 @@ float liftkP = 0.007;
 bool toggleRed = true;
 int toggleHue;
 bool driveLift;
+bool block = false;
 
 void macro_lift() {
     while (true) {
@@ -104,6 +105,7 @@ double stick(controller_analog_e_t axis) {
 }
 
 void runDriver() {
+    int time = 105000;
     driveLift = true;
     stopChassis(MotorBrake::coast);
     heading_correction = false;
@@ -145,9 +147,14 @@ void runDriver() {
             }
         }
 
-        if (controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_LEFT)) {
-            runAutonomous();
+        if (time < 2300) {
+            block = false;
+        } else if (controller_1.get_digital_new_press(E_CONTROLLER_DIGITAL_R1)) {
+            block = !block;
         }
+        blocker.set_value(block);
+
+        time = time - 10;
         delay(10);
     }
 }
