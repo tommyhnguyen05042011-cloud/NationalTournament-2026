@@ -24,17 +24,17 @@ pros::Rotation horizontal_tracker(-19);
 pros::Rotation vertical_tracker(1);
 
 // Distance reset sensors. Give them any free ports if you don't use distance resets
-pros::Distance front_sensor(15);
+pros::Distance front_sensor(20);
 pros::Distance left_sensor(13);
 pros::Distance right_sensor(14);
-pros::Distance back_sensor(20);
+pros::Distance back_sensor(9);
 
 // Your own devices
-pros::MotorGroup lift({-8, 9});
+pros::MotorGroup lift({-8, 12});
 pros::Motor claw(-20);
 pros::Rotation lift_rotation(10);
 pros::Optical optical(17);
-pros::Motor toggle(-12);
+pros::Motor toggle(-15);
 
 // ============================================================================
 // USER-CONFIGURABLE PARAMETERS (CHANGE BEFORE USING THIS TEMPLATE)
@@ -78,8 +78,8 @@ double vertical_tracker_diameter = 2; // Diameter of the vertical tracker wheel 
 // double front_sensor_offsetY = 6.5;
 // For the X offset, a negative value indicates that the sensor is located on the left side of the robot, while a positive value indicates that it is on the right side.
 
-double front_sensor_offsetX = 4.53;
-double front_sensor_offsetY = 7.09;
+double front_sensor_offsetX = 0.0;
+double front_sensor_offsetY = 0.0;
 
 double left_sensor_offsetX = -6.14;
 double left_sensor_offsetY = 5.71;
@@ -87,8 +87,8 @@ double left_sensor_offsetY = 5.71;
 double right_sensor_offsetX = 6.12;
 double right_sensor_offsetY = 5.71;
 
-double back_sensor_offsetX = 0.0;
-double back_sensor_offsetY = 0.0;
+double back_sensor_offsetX = 5.51;
+double back_sensor_offsetY = -3.015;
 
 // ============================================================================
 // ADVANCED TUNING (OPTIONAL)
