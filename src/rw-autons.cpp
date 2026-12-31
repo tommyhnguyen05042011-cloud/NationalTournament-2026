@@ -1,4 +1,5 @@
 #include "rw-config.h"
+#include "rw/driver-control.h"
 #include "rw/motor-control.h"
 using namespace pros;
 
@@ -6,7 +7,41 @@ using namespace pros;
 // Then add each routine to the auton selector with addAuton() in runPreAutonomous() (src/rw-user.cpp)
 // Format: returnType functionName() { code }
 
-void red_left() {}
+void red_left() {
+  manual = false;
+  toggleRed = true;
+  setPose(-60.9, 0, 270);
+  liftTarget = -7000;
+  claw.move(127);
+  delay(600);
+  liftTarget = 35000;
+
+  // preload -> goal #1
+  boomerang(-47.5, -20.4, -1, 0, 0.4, 1600, true, 6);
+  waitForMotion();
+  resetPositionLeft();
+  resetPositionBack();
+  liftTarget = -7000;
+  delay(300);
+  claw.move(-127);
+  delay(200);
+
+  // wall stack -> goal #1
+  moveToPoint(-47, -5, 1, 1000, true, 10);
+  claw.move(127);
+  resetPositionBack();
+  resetPositionLeft();
+  turnToPoint(-59.9, -14.35, -1, 500);
+  resetPositionBack();
+  resetPositionLeft();
+  moveToPoint(-59.9, -14.35, -1, 1500, true, 5);
+  waitForMotion();
+  delay(700);
+  // driverTank(0, -50);
+  // delay(500);
+  // driverTank(0, 0);
+  // cancelMotion();
+}
 
 void red_right() {}
 
