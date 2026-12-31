@@ -1,6 +1,7 @@
 #pragma once
 #include "pros/motors.hpp"
 #include "pros/optical.hpp"
+#include "pros/adi.hpp"
 #include "rw/api.h"
 
 using namespace pros;
@@ -11,6 +12,7 @@ extern Motor claw;
 extern Rotation lift_rotation;
 extern Optical optical;
 extern Motor toggle;
+extern adi::DigitalOut blocker;
 
 // variables
 extern int level;
@@ -21,6 +23,7 @@ extern float liftkP;
 extern bool toggleRed;
 extern int toggleHue;
 extern bool driveLift;
+extern bool block;
 
 // additional macro
 void macro_lift();
