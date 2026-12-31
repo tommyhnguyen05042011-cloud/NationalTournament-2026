@@ -5,6 +5,7 @@ using namespace pros;
 
 void initialize() {
   lift_rotation.set_position(0);
+  blocker.set_value(false);
   Task autoLiftTask(lift_auto);
   Task lift_macro(macro_lift);
   runPreAutonomous();
