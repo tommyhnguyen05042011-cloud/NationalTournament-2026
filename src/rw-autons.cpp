@@ -16,31 +16,74 @@ void red_left() {
   delay(600);
   liftTarget = 35000;
 
-  // preload -> goal #1
-  boomerang(-47.5, -20.4, -1, 0, 0.4, 1600, true, 6);
+  // preload -> alliance goal
+  boomerang(-47.5, -20.4, -1, 0, 0.3, 1400, true, 7.5);
   waitForMotion();
   resetPositionLeft();
   resetPositionBack();
   liftTarget = -7000;
   delay(300);
   claw.move(-127);
-  delay(200);
 
-  // wall stack -> goal #1
-  moveToPoint(-47, -5, 1, 1000, true, 10);
+  // wall stack -> alliance goal
+  moveToPoint(-49, -5, 1, 700, true, 10);
   claw.move(127);
   resetPositionBack();
   resetPositionLeft();
-  turnToPoint(-59.9, -14.35, -1, 500);
+  turnToPoint(-59.5, -14.2, -1, 300);
   resetPositionBack();
   resetPositionLeft();
-  moveToPoint(-59.9, -14.35, -1, 1500, true, 5);
+  moveToPoint(-59.5, -14.2, -1, 700, true, 5);
   waitForMotion();
-  delay(700);
-  // driverTank(0, -50);
-  // delay(500);
-  // driverTank(0, 0);
-  // cancelMotion();
+  driverTank(0, -100);
+  delay(300);
+  driverTank(0, 0);
+  cancelMotion();
+  liftTarget = 47000;
+  turnToAngle(0, 200, true, 7);
+  moveToPoint(-59.5, -14.2, 1, 700, true, 6.5);
+  turnToAngle(307, 700, true, 6);
+  moveToPoint(-47, -23.5, -1, 600, true, 8);
+  waitForMotion();
+  resetPositionLeft();
+  liftTarget = -7000;
+  delay(200);
+  claw.move(-127);
+
+  // stack -> alliance goal
+  moveToPoint(-59.5, -14.2, 1, 500, true, 8);
+  claw.move(127);
+  turnToPoint(-59.5, -34.5, -1, 300);
+  moveToPoint(-59.5, -34.5, -1, 600, false, 7);
+  moveToPoint(-51.5, -42.5, -1, 800, true, 3);
+  delay(200);
+  liftTarget = 70000;
+  delay(200);
+  turnToAngle(193, 800, true, 7);
+  moveToPoint(-47, -23.5, -1, 1000, true, 6);
+  waitForMotion();
+  delay(200);
+  liftTarget = -7000;
+
+  // wall stack -> neutral goal
+  moveToPoint(-59.5, -34.5, 1, 500, true, 8);
+  turnToPoint(-59.5, -14.2, -1, 400);
+  moveToPoint(-59.5, -14.2, -1, 1300, true, 8);
+  waitForMotion();
+  driverTank(-100, 0);
+  delay(300);
+  driverTank(0, 0);
+  cancelMotion();
+  liftTarget = 70000;
+  turnToAngle(180, 200, true, 7);
+  moveToPoint(-59.5, 14.2, 1, 700, true, 6.5);
+  turnToAngle(233, 700, true, 6);
+  moveToPoint(-47, 23.5, -1, 600, true, 8);
+  waitForMotion();
+  resetPositionLeft();
+  liftTarget = -7000;
+  delay(200);
+  claw.move(-127);
 }
 
 void red_right() {}
@@ -145,7 +188,7 @@ void skill() {
   runAsync([] {
     moveToPoint(-38, -59, 1, 1200, true, 7);
   });
-  delay(250);
+  waitUntilTraveled(10);
   liftTarget = 35000;
   waitForMotion();
   resetPositionRight();
@@ -178,7 +221,7 @@ void skill() {
   runAsync([] {
     moveToPoint(-40.5, -47.5, 1, 800, true, 8);
   });
-  delay(250);
+  waitUntilTraveled(10);
   liftTarget = 47000;
   waitForMotion();
   resetPositionRight();
@@ -212,7 +255,7 @@ void skill() {
   runAsync([] {
     moveToPoint(-40.5, -47.5, 1, 800, true, 8);
   });
-  delay(250);
+  waitUntilTraveled(10);
   liftTarget = 70000;
   waitForMotion();
   resetPositionRight();
@@ -248,7 +291,7 @@ void skill() {
   runAsync([] {
     moveToPoint(-40.5, -47.5, 1, 800, true, 8);
   });
-  delay(250);
+  waitUntilTraveled(10);
   liftTarget = 70000;
   waitForMotion();
   resetPositionRight();
@@ -270,7 +313,7 @@ void skill() {
   runAsync([] {
     moveToPoint(-47, -58, 1, 1000, true, 9);
   });
-  delay(400);
+  waitUntilTraveled(10);
   claw.move(127);
   liftTarget = -7000;
   waitForMotion();
@@ -287,7 +330,7 @@ void skill() {
   runAsync([] {
     moveToPoint(-40.5, -47.5, 1, 800, true, 8);
   });
-  delay(250);
+  waitUntilTraveled(10);
   liftTarget = 70000;
   waitForMotion();
   resetPositionRight();
@@ -311,7 +354,7 @@ void skill() {
   runAsync([] {
     moveToPoint(-47, -58, 1, 1000, true, 9);
   });
-  delay(400);
+  waitUntilTraveled(10);
   claw.move(127);
   liftTarget = -7000;
   waitForMotion();
@@ -328,7 +371,7 @@ void skill() {
   runAsync([] {
     moveToPoint(-48, -47, 1, 800, true, 8);
   });
-  delay(150);
+  waitUntilTraveled(10);
   liftTarget = 70000;
   waitForMotion();
   resetPositionRight();
@@ -345,4 +388,44 @@ void skill() {
   delay(300);
   claw.move(-127);
   delay(200);
+
+  // matchload pin -> toggle
+  runAsync([] {
+    moveToPoint(-47, -58, 1, 1000, true, 9);
+  });
+  waitUntilTraveled(10);
+  claw.move(127);
+  liftTarget = -7000;
+  waitForMotion();
+  resetPositionLeft();
+  turnToAngle(90, 800, true);
+  waitForMotion();
+  resetPositionRight();
+  resetPositionBack();
+  moveToPoint(-59.3, -59, -1, 1500, true, 6);
+  waitForMotion();
+  resetPositionRight();
+  resetPositionBack();
+  delay(400);
+  runAsync([] {
+    moveToPoint(-5, -59, 1, 800, true, 8);
+  });
+  waitUntilTraveled(10);
+  liftTarget = 37000;
+  waitForMotion();
+  resetPositionRight();
+  turnToAngle(180, 700, true, 7);
+  moveToPoint(-5, -60.9, 1, 300, true, 5);
+  waitForMotion();
+  delay(600);
+
+  // center goal
+  moveToPoint(-11.65, -18.3, -1, 1500, true, 8);
+  turnToAngle(212.5, 800, true, 7);
+  liftTarget = 70000;
+  delay(200);
+  moveToPoint(-4, -6.1, -1, 800, true, 7);
+  waitForMotion();
+  delay(200);
+  liftTarget = 37000;
 }
