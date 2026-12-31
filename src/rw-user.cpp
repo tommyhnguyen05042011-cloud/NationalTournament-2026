@@ -1,7 +1,7 @@
 #include "pros/misc.h"
 #include "rw-config.h"
 #include "rw/devices.h"
-#include "pros\rtos.hpp"
+#include "pros/rtos.hpp"
 #include "rw/motor-control.h"
 
 using namespace pros;
