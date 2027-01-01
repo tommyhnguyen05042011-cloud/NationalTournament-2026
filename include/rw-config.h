@@ -31,9 +31,11 @@ void macro_toggle();
 void lift_auto();
 
 // my paths
-void red_left();
+void red_left_2wall();
+void red_left_1wall();
 void red_right();
-void blue_left();
+void blue_left_2wall();
+void blue_left_1wall();
 void blue_right();
 void skill();
 
