@@ -3,6 +3,7 @@
 #include "rw/auton-selector.h"
 #include "rw/devices.h"
 #include "pros/rtos.hpp"
+#include "rw/driver-control.h"
 #include "rw/motor-control.h"
 
 using namespace pros;
