@@ -7,9 +7,100 @@ using namespace pros;
 // Then add each routine to the auton selector with addAuton() in runPreAutonomous() (src/rw-user.cpp)
 // Format: returnType functionName() { code }
 
-void red_left() {
+void red_left_1wall() {}
+
+void red_left_2wall() {
   manual = false;
   toggleRed = true;
+  setPose(-60.9, 0, 270);
+  liftTarget = -7000;
+  claw.move(127);
+  delay(600);
+  liftTarget = 35000;
+
+  // preload -> alliance goal
+  boomerang(-47.5, -20.4, -1, 0, 0.3, 1400, true, 6);
+  waitForMotion();
+  resetPositionLeft();
+  resetPositionBack();
+  liftTarget = -7000;
+  delay(300);
+  claw.move(-127);
+
+  // wall stack -> alliance goal
+  moveToPoint(-49, -7, 1, 700, true, 10);
+  claw.move(127);
+  resetPositionBack();
+  resetPositionLeft();
+  turnToPoint(-59.5, -16, -1, 300);
+  resetPositionBack();
+  resetPositionLeft();
+  moveToPoint(-59.5, -16, -1, 700, true, 5);
+  waitForMotion();
+  driverTank(0, -127);
+  delay(400);
+  driverTank(0, 0);
+  cancelMotion();
+  liftTarget = 47000;
+  delay(200);
+  driverTank(-70, 55);
+  delay(300);
+  driverTank(0, 0);
+  moveToPoint(-59.5, -14.2, 1, 700, true, 6.5);
+  turnToAngle(307, 700, true, 6);
+  moveToPoint(-47, -23.5, -1, 400, true, 8);
+  waitForMotion();
+  resetPositionLeft();
+  liftTarget = -7000;
+  delay(200);
+  claw.move(-127);
+  delay(200);
+
+  // stack -> alliance goal
+  moveToPoint(-60.5, -14.2, 1, 500, true, 8);
+  claw.move(127);
+  turnToPoint(-57, -35, -1, 500);
+  moveToPoint(-55, -37.3, -1, 800, false, 8);
+  moveToPoint(-44, -49, -1, 400, true, 3);
+  delay(200);
+  liftTarget = 45000;
+  delay(200);
+  turnToAngle(193, 800, true, 5);
+  liftTarget = 70000;
+  moveToPoint(-47, -23.5, -1, 600, true, 6);
+  waitForMotion();
+  liftTarget = -7000;
+  delay(200);
+  claw.move(-127);
+
+  // wall stack -> neutral goal
+  moveToPoint(-59.5, -34.5, 1, 500, true, 8);
+  turnToPoint(-59.5, 14.2, -1, 400);
+  moveToPoint(-59.5, 14.2, -1, 1500, true, 9);
+  waitForMotion();
+  // driverTank(-100, 0);
+  // delay(300);
+  // driverTank(0, 0);
+  // cancelMotion();
+  // liftTarget = 70000;
+  // turnToAngle(180, 200, true, 7);
+  // moveToPoint(-59.5, 14.2, 1, 700, true, 6.5);
+  // turnToAngle(233, 700, true, 6);
+  // moveToPoint(-47, 23.5, -1, 600, true, 8);
+  // waitForMotion();
+  // resetPositionLeft();
+  // liftTarget = -7000;
+  // delay(200);
+  // claw.move(-127);
+}
+
+void red_right() {}
+
+void blue_left_1wall() {}
+
+void blue_left_2wall() {
+  manual = false;
+  toggleRed = false;
   setPose(-60.9, 0, 270);
   liftTarget = -7000;
   claw.move(127);
@@ -85,10 +176,6 @@ void red_left() {
   delay(200);
   claw.move(-127);
 }
-
-void red_right() {}
-
-void blue_left() {}
 
 void blue_right() {}
 
