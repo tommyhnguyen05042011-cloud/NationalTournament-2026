@@ -1,5 +1,6 @@
 #include "pros/misc.h"
 #include "rw-config.h"
+#include "rw/auton-selector.h"
 #include "rw/devices.h"
 #include "pros/rtos.hpp"
 #include "rw/motor-control.h"
@@ -168,9 +169,11 @@ void runPreAutonomous() {
   startMcl();
 
   // Autonomous routines for the selector, in the order they appear on the Brain screen
-  addAuton("Red Left", red_left);
+  addAuton("Red Left 2Wall", red_left_2wall);
+//   addAuton("Red Left 1Wall", red_left_1wall);
 //   addAuton("Red Right", red_right);
-//   addAuton("Blue Left", blue_left);
+//   addAuton("Blue Left 2Wall", blue_left_2wall);
+//   addAuton("Blue Left 1Wall", blue_left_1wall);
 //   addAuton("Blue Right", blue_right);
 //   addAuton("Skill", skill);
   startAutonSelector();
