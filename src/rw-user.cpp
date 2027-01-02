@@ -16,7 +16,7 @@ bool manual = false; /* state of control, manual or macroed.
 int liftTarget;
 int liftError;
 float liftkP = 0.007;
-bool toggleRed = true;
+bool toggleRed;
 int toggleHue;
 bool driveLift;
 bool block = false;
@@ -54,10 +54,10 @@ void macro_toggle() {
         if (controller_1.get_digital(E_CONTROLLER_DIGITAL_L2)) {
             toggle.move(-127);
         }
-        else if (optical.get_proximity() > 250) {
+        else if (optical.get_proximity() > 252) {
             toggleHue = optical.get_hue();
             if (toggleRed == true) {
-                if (toggleHue > 40) {
+                if (toggleHue > 35) {
                     toggle.move(-80);
                 } else {
                     toggle.move(0);
@@ -151,7 +151,7 @@ void runDriver() {
 
         if (time < 2300) {
             block = false;
-        } else if (controller_1.get_digital_new_press(E_CONTROLLER_DIGITAL_R1)) {
+        } else if (controller_1.get_digital_new_press(E_CONTROLLER_DIGITAL_L1)) {
             block = !block;
         }
         blocker.set_value(block);
