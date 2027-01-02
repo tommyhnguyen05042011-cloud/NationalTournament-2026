@@ -58,30 +58,30 @@ void red_left_2wall() {
   delay(200);
   claw.move(-127);
 
-  // // stack -> alliance goal
-  // moveToPoint(-60.5, -14.2, 1, 500, true, 8);
-  // claw.move(127);
-  // turnToPoint(-59.5, -32, -1, 300);
-  // resetPositionLeft();
-  // resetPositionBack();
-  // moveToPoint(-55, -37.5, -1, 800, false, 8);
-  // moveToPoint(-47, -46.8, -1, 400, true, 4.5);
-  // waitForMotion();
-  // resetPositionLeft();
-  // resetPositionBack();
-  // delay(200);
-  // liftTarget = 50000;
-  // turnToAngle(193, 600, true, 5);
-  // liftTarget = 70000;
-  // moveToPoint(-47, -23.5, -1, 600, true, 6);
-  // waitForMotion();
-  // resetPositionRight();
-  // liftTarget = -7000;
-  // delay(450);
-  // claw.move(-127);
+  // stack -> alliance goal
+  moveToPoint(-60.5, -14.2, 1, 500, true, 8);
+  claw.move(127);
+  turnToPoint(-59.5, -32, -1, 300);
+  resetPositionLeft();
+  resetPositionBack();
+  moveToPoint(-55, -37.5, -1, 800, false, 8);
+  moveToPoint(-47, -46.8, -1, 400, true, 4.5);
+  waitForMotion();
+  resetPositionLeft();
+  resetPositionBack();
+  delay(200);
+  liftTarget = 50000;
+  turnToAngle(193, 600, true, 5);
+  liftTarget = 70000;
+  moveToPoint(-47, -23.5, -1, 600, true, 6);
+  waitForMotion();
+  resetPositionRight();
+  liftTarget = -7000;
+  delay(450);
+  claw.move(-127);
 
   // wall stack -> neutral goal
-  moveToPoint(-59, -16.2, 1, 500, true, 8);
+  moveToPoint(-59, -32, 1, 500, true, 8);
   claw.move(127);
   turnToPoint(-59, 10.7, -1, 600);
   moveToPoint(-59, 10.7, -1, 2000, true, 8);
