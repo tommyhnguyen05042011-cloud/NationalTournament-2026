@@ -49,7 +49,7 @@ void red_left_2wall() {
   resetPositionLeft();
   resetPositionBack();
   moveToPoint(-59.5, -14.2, 1, 500, true, 6.5);
-  turnToAngle(307, 400, true, 6);
+  turnToAngle(303, 400, true, 6);
   moveToPoint(-47, -23.5, -1, 300, true, 8);
   waitForMotion();
   resetPositionLeft();
@@ -77,7 +77,7 @@ void red_left_2wall() {
   // waitForMotion();
   // resetPositionRight();
   // liftTarget = -7000;
-  // delay(350);
+  // delay(450);
   // claw.move(-127);
 
   // wall stack -> neutral goal
@@ -99,9 +99,9 @@ void red_left_2wall() {
   driverTank(0, 0);
   resetPositionBack();
   resetPositionRight();
-  moveToPoint(-59.5, -14.2, 1, 500, true, 6.5);
-  turnToAngle(307, 400, true, 6);
-  moveToPoint(-47, -23.5, -1, 300, true, 8);
+  moveToPoint(-59.5, 14.2, 1, 500, true, 6.5);
+  turnToAngle(233, 400, true, 6);
+  moveToPoint(-47, 23.5, -1, 300, true, 8);
   waitForMotion();
   resetPositionRight();
   resetPositionBack();
@@ -109,7 +109,103 @@ void red_left_2wall() {
 
 void red_right_1wall() {}
 
-void red_right_2wall() {}
+void red_right_2wall() {
+  manual = false;
+  toggleRed = true;
+  setPose(0, -60.9, 270);
+  liftTarget = -7000;
+  claw.move(127);
+  delay(550);
+  liftTarget = 35000;
+
+  // preload -> alliance goal
+  boomerang(-20.4, -47.5, -1, 90, 0.3, 130, true, 6.35);
+  waitForMotion();
+  resetPositionLeft();
+  resetPositionBack();
+  liftTarget = -7000;
+  delay(300);
+  claw.move(-127);
+
+  // wall stack -> alliance goal
+  moveToPoint(-7, -49, 1, 600, true, 10);
+  claw.move(127);
+  resetPositionBack();
+  resetPositionLeft();
+  turnToPoint(-16, -59.5, -1, 300);
+  resetPositionBack();
+  resetPositionLeft();
+  moveToPoint(-16, -59.5, -1, 850, true, 5);
+  waitForMotion();
+  driverTank(0, -127);
+  delay(450);
+  driverTank(0, 0);
+  cancelMotion();
+  liftTarget = 47000;
+  delay(200);
+  driverTank(-100, 30);
+  delay(200);
+  driverTank(0, 0);
+  resetPositionLeft();
+  resetPositionBack();
+  moveToPoint(-14.2, -59.5, 1, 500, true, 6.5);
+  turnToAngle(147, 400, true, 6);
+  moveToPoint(-23.5, -47, -1, 300, true, 8);
+  waitForMotion();
+  resetPositionLeft();
+  resetPositionBack();
+  liftTarget = -7000;
+  delay(200);
+  claw.move(-127);
+
+  // stack -> alliance goal
+  moveToPoint(-14.2, -60.5, 1, 500, true, 8);
+  claw.move(127);
+  turnToPoint(-32, -59.5, -1, 300);
+  resetPositionLeft();
+  resetPositionBack();
+  moveToPoint(-37.5, -55, -1, 800, false, 8);
+  moveToPoint(-47, -46.8, -1, 400, true, 4.5);
+  waitForMotion();
+  resetPositionLeft();
+  resetPositionBack();
+  delay(200);
+  liftTarget = 50000;
+  turnToAngle(257, 600, true, 5);
+  liftTarget = 70000;
+  moveToPoint(-23.5, -47, -1, 600, true, 6);
+  waitForMotion();
+  resetPositionRight();
+  liftTarget = -7000;
+  delay(350);
+  claw.move(-127);
+
+  // wall stack -> neutral goal
+  moveToPoint(-32, -59.5, 1, 500, true, 8);
+  claw.move(127);
+  turnToPoint(10.7, -59.5, -1, 600);
+  moveToPoint(10.7, -59.5, -1, 2000, true, 8);
+  waitForMotion();
+  resetPositionBack();
+  resetPositionRight();
+  driverTank(-127, 0);
+  delay(450);
+  driverTank(0, 0);
+  cancelMotion();
+  liftTarget = 47000;
+  delay(200);
+  driverTank(40, -90);
+  delay(200);
+  driverTank(0, 0);
+  resetPositionBack();
+  resetPositionRight();
+  moveToPoint(14.2, -59.5, 1, 500, true, 6.5);
+  turnToAngle(217, 400, true, 6);
+  moveToPoint(23.5, -47, -1, 300, true, 8);
+  waitForMotion();
+  resetPositionRight();
+  resetPositionBack();
+}
 
 void blue_left_1wall() {}
 
@@ -117,7 +213,7 @@ void blue_left_2wall() {}
 
 void blue_right_1wall() {}
 
-void blue_right_2wall();
+void blue_right_2wall() {};
 
 void skill() {
   manual = false;
