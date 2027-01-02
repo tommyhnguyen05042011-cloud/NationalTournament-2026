@@ -33,10 +33,12 @@ void lift_auto();
 // my paths
 void red_left_2wall();
 void red_left_1wall();
-void red_right();
+void red_right_2wall();
+void red_right_1wall();
 void blue_left_2wall();
 void blue_left_1wall();
-void blue_right();
+void blue_right_2wall();
+void blue_right_1wall();
 void skill();
 
 // Called from src/main.cpp (src/rw-user.cpp)
